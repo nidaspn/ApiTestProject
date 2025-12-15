@@ -18,6 +18,7 @@ public class DummyProductTest {
     }
 
     // SENARYO 1: Listeyi Filtreleme ve Veri Görüntüleme (GET)
+
     @Test
     public void getLimitedProductsTest() {
         // İsteği gönder, gelen cevabı bir değişkene al
@@ -25,7 +26,6 @@ public class DummyProductTest {
                 .queryParam("limit", 3)
                 .when()
                 .get("/products");
-
         // Gelen cevabın kontrolü (Assertion)
         response.then()
                 .log().all()
@@ -40,6 +40,7 @@ public class DummyProductTest {
     }
 
     // SENARYO 2: Yeni Ürün Oluşturma (POST)
+
     @Test
     public void addProductTest() {
         // Request Body
@@ -58,7 +59,6 @@ public class DummyProductTest {
                 .log().all()
                 .when()
                 .post("/products/add");
-
         // Kontrol : Veri eklenmiş mi?
         response.then()
                 .log().all()
